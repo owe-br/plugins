@@ -58,9 +58,9 @@ what is coming up. Each takes `profile`.
   (`required` waits for a person's ok, `tacit` goes out unless someone steps in, `none` goes out
   on its own), the saved `ideas` it uses first, the standing `instruction`, the next slots with
   what it would post in each (`preview`), the posts waiting for an ok (`waitingIds`), and `gate`,
-  which says why it cannot run as set (null when it can). A rule with `seriesTemplateId` uses that
-  template for every post at that time. A `preview` slot with `needsTemplate: true` belongs to a
-  rule whose template is no longer available: nothing goes out in that slot until an admin picks
+  which says why it cannot run as set (null when it can). `seriesTemplates` maps a posting time's
+  id (`rules[].id`) to the template every post at that time uses. A `preview` slot with
+  `needsTemplate: true` lost that template: nothing goes out in that slot until an admin picks
   another template in the studio, so tell the user and don't count it as a planned post. You
   cannot change Autopilot: send the user to the studio for that.
 - `get_insights`: stored daily account totals over the last `days` (7, 28 or 90, default 28)
