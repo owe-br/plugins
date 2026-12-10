@@ -28,14 +28,14 @@ while state is not complete/stopped/failed/unknown:
     if state needs the user (awaiting_user, question, approval, action, takeover):
         tell the user what Enarro is waiting for in the side panel
 if state is complete:
-    ask the user to allow export in Enarro (Settings -> Coding tools)
+    ask the user to allow export in Enarro (Settings -> MCP)
     save_recording(requestId)            <- starts chunked local export
     get_status(requestId, waitSeconds=30) <- returns local file path and SHA-256
 ```
 
 ## Rules that matter
 
-- **Call `health` first.** If Enarro is not connected, relay the exact fix from `health` (turn on **Enable the bridge** in Enarro under **Settings -> Coding tools** and open the side panel once).
+- **Call `health` first.** If Enarro is not connected, relay the exact fix from `health` (turn on **Enable the bridge** in Enarro under **Settings -> MCP** and open the side panel once).
 - **Never include passwords, secrets or API keys** in `goal` or `instructions`. Enarro has its own local password field when a recording needs sign-in.
 - **Write clear goals.** State who watches, what the video should show and the starting `site` URL when known. Enarro plans in the language set in Enarro.
 - **Respect human approvals.** When `get_status` reports `awaiting_user`, `question`, `approval`, `action` or `takeover`, tell the user what is waiting in Enarro's side panel. Never assume recording finished on its own.

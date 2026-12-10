@@ -3,7 +3,7 @@
   "name": "app.enarro/enarro",
   "title": "Enarro",
   "description": "Ask the Enarro Chrome extension to record real browser videos, then save the ones you approve.",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "websiteUrl": "https://enarro.app",
   "repository": {
     "url": "https://github.com/owe-br/enarro",
@@ -26,7 +26,7 @@
     {
       "registryType": "npm",
       "identifier": "enarro-mcp",
-      "version": "0.1.3",
+      "version": "0.1.4",
       "runtimeHint": "bunx",
       "transport": {
         "type": "stdio"
@@ -34,7 +34,7 @@
       "environmentVariables": [
         {
           "name": "ENARRO_MCP_PORT",
-          "description": "The localhost port the Enarro extension connects to. Must match Settings -> Coding tools.",
+          "description": "The localhost port the Enarro extension connects to. Must match Settings -> MCP.",
           "isRequired": false,
           "default": "43129"
         },
