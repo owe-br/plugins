@@ -72,6 +72,12 @@
       "source": "./plugins/ideare",
       "description": "Import an existing brand from links, files or code, keep its files in sync, and make posts.",
       "category": "design"
+    },
+    {
+      "name": "enarro",
+      "source": "./plugins/enarro",
+      "description": "Ask the Enarro Chrome extension to plan and record real browser videos, then save approved recordings locally.",
+      "category": "productivity"
     }
   ]
 }

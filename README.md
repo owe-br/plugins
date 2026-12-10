@@ -16,6 +16,7 @@ teaches it that product's workflows with a skill.
 | [voar](plugins/voar)               | Read your organization's GitHub Actions jobs and usage on voar. Read-only.                             |
 | [colding](plugins/colding)         | Read and answer email, manage contacts and campaigns, check addresses and send app mail.               |
 | [ideare](plugins/ideare)           | Read a small business's approved brand and its files, change and check its draft, draw AI symbols.     |
+| [enarro](plugins/enarro)           | Ask the Enarro Chrome extension to plan and record real browser videos, and save the ones you approve. |
 
 ## Install
 
@@ -59,7 +60,8 @@ portable MCP config. It keeps the `$schema` marker shown in OpenAI's example. CI
 transport fields against the unchanged portable schema and its auth fields against our closed,
 docs-derived OAuth profile in `schemas/openai-oauth.schema.json`. This profile checks the settings
 we export; it is not an official OpenAI schema or a list of every auth method OpenAI supports.
-Local servers and fixed-key configs are not supported by this exporter.
+Local servers and fixed-key configs are not supported by this exporter. A plugin whose server runs on
+the person's computer, like enarro, has no OpenAI upload, and CI skips it.
 
 Run the local export check after changing the exporter:
 

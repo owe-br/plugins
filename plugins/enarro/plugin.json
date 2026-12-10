@@ -1,0 +1,44 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "enarro",
+  "version": "0.1.3",
+  "description": "Ask the Enarro Chrome extension to plan and record real browser videos, then save approved recordings locally.",
+  "author": {
+    "name": "Gustavo Salomé",
+    "email": "contato@openwings.com.br",
+    "url": "https://enarro.app"
+  },
+  "homepage": "https://enarro.app",
+  "repository": "https://github.com/owe-br/plugins",
+  "license": "MIT",
+  "keywords": ["browser", "chrome", "video", "recording", "demo", "enarro"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Enarro",
+        "shortDescription": "Record real browser videos",
+        "longDescription": "Enarro records real product demos, tutorials and app-review videos inside your own Chrome. Ask for a video in plain language: the request appears in Enarro's side panel chat, where you review the plan, start capture and approve each browser action. Once finished, allow export to save the MP4 or WebM locally. Needs the Enarro Chrome extension and bun on the same computer.",
+        "developerName": "Gustavo Salomé",
+        "category": "Productivity",
+        "capabilities": [
+          "Check Enarro bridge health and saved AI readiness",
+          "Send a video recording request to Enarro's chat",
+          "Wait for recording progress and completion",
+          "Save a user-approved MP4 or WebM video locally"
+        ],
+        "websiteURL": "https://enarro.app",
+        "privacyPolicyURL": "https://enarro.app/privacy",
+        "termsOfServiceURL": "https://enarro.app/terms",
+        "defaultPrompt": [
+          "Use Enarro to record a short tour of our settings page.",
+          "Ask Enarro to record how to invite a teammate, step by step.",
+          "Is Enarro connected?"
+        ],
+        "brandColor": "#232326",
+        "brandColorDark": "#ededee",
+        "composerIcon": "./assets/logo.png",
+        "logo": "./assets/logo.png"
+      }
+    }
+  }
+}

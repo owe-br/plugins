@@ -31,6 +31,9 @@ with tempfile.TemporaryDirectory() as temporary:
     for plugin in plugins:
         source = exporter["plugin_files"](plugin)
         source_mcp = json.loads(source["mcp.json"])
+        # A plugin that starts a local server (enarro) has no OpenAI upload.
+        if any(server.get("type") == "stdio" for server in source_mcp["mcpServers"].values()):
+            continue
         output = destination / f"{plugin}.zip"
         exporter["export_plugin"](plugin, output, destination / plugin)
         first = output.read_bytes()

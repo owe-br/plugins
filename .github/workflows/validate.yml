@@ -45,10 +45,15 @@ jobs:
               -s "$RUNNER_TEMP/mcp.schema.json" -d "${dir}mcp.json"
           done
       # OpenAI's auth extension is not in the portable schema. Check each part separately.
+      # A plugin that starts a local server (enarro) has no OpenAI upload: ChatGPT cannot run it.
       - name: OpenAI upload packages
         run: |
           for dir in plugins/*/; do
             name=$(basename "$dir")
+            if jq -e 'any(.mcpServers[]; .type == "stdio")' "${dir}mcp.json" > /dev/null; then
+              echo "$name starts a local server, so it has no OpenAI upload."
+              continue
+            fi
             checks="$RUNNER_TEMP/openai/$name"
             python3 -I scripts/export-openai.py "$name" \
               --output "$RUNNER_TEMP/openai/$name.zip" --validation-dir "$checks"
