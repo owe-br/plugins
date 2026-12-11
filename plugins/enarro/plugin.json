@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "enarro",
-  "version": "0.1.7",
-  "description": "Ask the Enarro Chrome extension to plan and record real browser videos, then save approved recordings locally.",
+  "version": "0.1.8",
+  "description": "Ask the Enarro Chrome extension to plan and record real browser videos, then save the recordings locally.",
   "author": {
     "name": "Gustavo Salomé",
     "email": "contato@openwings.com.br",
@@ -17,14 +17,14 @@
       "interface": {
         "displayName": "Enarro",
         "shortDescription": "Record real browser videos",
-        "longDescription": "Enarro records real product demos, tutorials and app-review videos inside your own Chrome. Ask for a video in plain language: the request appears in Enarro's side panel chat, where you review the plan, start capture and approve each browser action. Once finished, allow export to save the MP4 or WebM locally. Needs the Enarro Chrome extension and bun on the same computer.",
+        "longDescription": "Enarro records real product demos, tutorials and app-review videos inside your own Chrome. Ask for a video in plain language, or hand over the steps. Enarro opens the site, drives the browser with the AI you chose in Enarro and records it, with no click when you let AI apps record without asking; you can watch, take over or stop at any moment. Then save the MP4 or WebM locally. With that switch off, each request waits in Enarro's chat for you. Needs the Enarro Chrome extension and bun on the same computer.",
         "developerName": "Gustavo Salomé",
         "category": "Productivity",
         "capabilities": [
           "Check Enarro bridge health and saved AI readiness",
-          "Send a video recording request to Enarro's chat",
-          "Wait for recording progress and completion",
-          "Save a user-approved MP4 or WebM video locally"
+          "Ask Enarro for a video, with your own steps if you have them",
+          "Follow the recording step by step until it is complete",
+          "Save the finished MP4 or WebM video locally"
         ],
         "websiteURL": "https://enarro.app",
         "privacyPolicyURL": "https://enarro.app/privacy",

@@ -6,38 +6,44 @@ description: |
 
 # Enarro
 
-Enarro records real browser videos inside the user's Chrome. You do not drive the browser or start recording directly: you send a recording request to Enarro's chat, the user reviews and runs it in Enarro, and once finished you can save the approved video file locally.
+Enarro records real browser videos inside the user's Chrome. You do not drive the browser yourself: you send a recording request, Enarro's agent drives the browser with the AI the user chose in Enarro while it records, and you save the finished video file locally.
+
+When the user lets AI apps record without asking (on by default in Enarro), one request gets a finished video with no click: Enarro opens the site, plans (or runs your steps), records and lets you save the file. The user sees it happen and can take over or stop. When the switch is off, the request waits in Enarro's chat for the user.
 
 ## The tools
 
-| Tool                                            | Use it for                                                                                                                   |
-| ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `health`                                        | First call, and after any connection error. Reports connection, port, extension ID/version, AI readiness and any fix needed. |
-| `request_recording(goal, site?, instructions?)` | Send one recording request to Enarro's side panel chat. Never starts a model call or capture by itself.                      |
-| `get_status(requestId, waitSeconds?)`           | Follow your recording request. Pass `waitSeconds: 30` (max 55) to block until the state changes instead of tight polling.    |
-| `stop(requestId)`                               | Ask Enarro to stop your own active request without deleting video. Never affects other recordings.                           |
-| `save_recording(requestId)`                     | Save your completed video to the local private recordings folder once the user allows local export in Enarro.                |
+| Tool                                                                                                   | Use it for                                                                                                                                                                |
+| ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `health`                                                                                               | First call, and after any connection error. Reports connection, port, extension ID/version, AI readiness and any fix needed.                                              |
+| `request_recording(goal, site?, instructions?, title?, steps?, consequentialSteps?, sites?, capture?)` | Send one recording request. Always send `site` (the page to start on). Send `title` and `steps` when you know what the video shows: Enarro runs them instead of planning. |
+| `get_status(requestId, waitSeconds?)`                                                                  | Follow your request: state, what happens next or what it waits for, and the step being recorded. Pass `waitSeconds: 30` (max 55) instead of tight polling.                |
+| `stop(requestId)`                                                                                      | Ask Enarro to stop your own active request without deleting video. Never affects other recordings.                                                                        |
+| `save_recording(requestId)`                                                                            | Save your completed video to the local private recordings folder.                                                                                                         |
 
 ## The loop
 
 ```text
-health()                                 <- confirm Enarro is connected
-request_recording(goal, site?, ...)      <- puts a card in Enarro's chat
+health()                                  <- confirm Enarro is connected and an AI is ready
+request_recording(goal, site, steps?, consequentialSteps?, capture?, ...)
 while state is not complete/stopped/failed/unknown:
-    get_status(requestId, waitSeconds=30) <- blocks until state changes
-    if state needs the user (awaiting_user, question, approval, action, takeover):
-        tell the user what Enarro is waiting for in the side panel
+    get_status(requestId, waitSeconds=30) <- blocks until something changes
+    if the message says it waits for the user (a site to allow, a screen to pick,
+    a question, a click to approve, a two-factor code, the chat):
+        tell the user, in their words, what Enarro is waiting for
 if state is complete:
-    ask the user to allow export in Enarro (Settings -> MCP)
-    save_recording(requestId)            <- starts chunked local export
-    get_status(requestId, waitSeconds=30) <- returns local file path and SHA-256
+    save_recording(requestId)             <- starts the local export
+    if it returns needs_user: ask the user to allow export in Enarro (Settings -> MCP), then call it again
+    get_status(requestId, waitSeconds=30) <- returns the local file path and SHA-256
 ```
 
 ## Rules that matter
 
 - **Call `health` first.** If Enarro is not connected, relay the exact fix from `health` (turn on **Enable the bridge** in Enarro under **Settings -> MCP** and open the side panel once).
-- **Never include passwords, secrets or API keys** in `goal` or `instructions`. Enarro has its own local password field when a recording needs sign-in.
-- **Write clear goals.** State who watches, what the video should show and the starting `site` URL when known. Enarro plans in the language set in Enarro.
-- **Respect human approvals.** When `get_status` reports `awaiting_user`, `question`, `approval`, `action` or `takeover`, tell the user what is waiting in Enarro's side panel. Never assume recording finished on its own.
+- **Send the site.** Without `site`, Enarro cannot record on its own and the request waits in the chat.
+- **Write steps a viewer can follow** when you know the flow: short, in order, one action each ("Open Team", "Click Invite"). Add `sites` for every other site the video opens, such as a sign-in page.
+- **Mark the steps that act for the user.** List in `consequentialSteps` the numbers (from 1) of the steps that send, pay, post, delete, sign in or accept a consent screen. Enarro does those without asking, and the plan shows them as "On your behalf". A click like that on any other step stops and waits for the user, so an unmarked "Click Allow" step is not hands-free.
+- **Pick what to record.** `capture: "tab"` (the default) records only the page it started on and does not follow a new tab or popup. When a step opens one, such as "Continue with Facebook" or a Google sign-in for an app review, send `capture: "screen"`: it records every tab and popup and the address bar. The user then picks the screen or window to share in Chrome, so tell them to.
+- **Never include passwords, secrets or API keys** in any field. Enarro has its own local password field when a recording needs sign-in. Two-factor codes and CAPTCHAs stay with the user.
+- **Say what is waiting.** When `get_status` says the request waits for the user, tell them what to do in Enarro. Never assume a waiting recording will finish on its own.
 - **Never repeat uncertain commands.** If a call times out or disconnects, call `health` and `get_status` first instead of calling `request_recording` or `stop` again.
-- **Export needs separate consent.** `save_recording` returns `needs_user` until the user checks the export box for that video in Enarro. Once saved, report the exact local file path and SHA-256 checksum.
+- **Report the file.** Once saved, give the exact local file path and SHA-256 checksum.

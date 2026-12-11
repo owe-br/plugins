@@ -1,11 +1,11 @@
 # Enarro plugin
 
-Lets Claude Code, Codex, Cursor and other MCP clients ask the Enarro Chrome extension to record real product demos, tutorials and app-review videos, then save user-approved recordings locally.
+Lets Claude Code, Codex, Cursor and other MCP clients ask the Enarro Chrome extension to record real product demos, tutorials and app-review videos, then save the recordings locally.
 
 ## What you need
 
 1. The Enarro Chrome extension, with an AI set up (Enarro AI or your own provider) or ready for manual recording. See [enarro.app](https://enarro.app).
-2. **Enable the bridge** turned on in Enarro under **Settings -> MCP**. It stays off until you turn it on.
+2. **Enable the bridge** turned on in Enarro under **Settings -> MCP**. It stays off until you turn it on. Right below it, **Let AI apps record without asking** (on by default) lets a request record and save with no click; turn it off to start each one yourself in Enarro's chat.
 3. [bun](https://bun.sh). The plugin starts the shared local bridge with `bunx enarro-mcp`.
 
 ## Install
@@ -36,8 +36,8 @@ Call `health` first. It says whether Enarro is connected, which AI is ready and 
 
 The bridge runs locally on `127.0.0.1` and shares one process across your MCP clients.
 
-- `request_recording` sends only the goal, optional site URL and optional instructions to Enarro's side panel chat. No model call or screen capture starts until the person reviews and approves it in Enarro.
+- `request_recording` sends only the goal, the site, optional instructions and optional steps to Enarro. With **Let AI apps record without asking** on, Enarro plans and records on the sites Chrome lets it open, and the person sees it (a notification, the run in Enarro's panel, Chrome's debugging bar) and can take over or stop. With it off, nothing starts until the person starts it in Enarro.
 - Planning and browser actions run inside Enarro using the AI provider the person selected there. API keys and passwords never cross the MCP bridge.
-- `save_recording` writes only the completed video that the person explicitly allowed in Enarro into the private mode-700 local recordings folder (mode 600 per file).
+- `save_recording` writes only this session's completed video into the private mode-700 local recordings folder (mode 600 per file). With the switch off, the person allows each video in Enarro first.
 
 See the [privacy policy](https://enarro.app/privacy) and [terms of use](https://enarro.app/terms).
