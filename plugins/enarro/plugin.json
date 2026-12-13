@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "enarro",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "description": "Ask the Enarro Chrome extension to plan and record real browser videos, then save the recordings locally.",
   "author": {
     "name": "Gustavo Salomé",
@@ -17,7 +17,7 @@
       "interface": {
         "displayName": "Enarro",
         "shortDescription": "Record real browser videos",
-        "longDescription": "Enarro records real product demos, tutorials and app-review videos inside your own Chrome. Ask for a video in plain language, or hand over the steps. Enarro opens the site, drives the browser with the AI you chose in Enarro and records it, with no click when you let AI apps record without asking; you can watch, take over or stop at any moment. Then save the MP4 or WebM locally. With that switch off, each request waits in Enarro's chat for you. Needs the Enarro Chrome extension and bun on the same computer.",
+        "longDescription": "Enarro records real product demos, tutorials and app-review videos inside your own Chrome. Ask for a video in plain language, or hand over the steps. Enarro opens the site, drives the browser with the AI you chose in Enarro and records it, with no click for ordinary plans when you let AI apps record without asking. Plans with setup, actions on your behalf or a pop-up wait for approval first; you can watch, take over or stop at any moment. Then save the MP4 or WebM locally. With that switch off, each request waits in Enarro's chat for you. Needs the Enarro Chrome extension and bun on the same computer.",
         "developerName": "Gustavo Salomé",
         "category": "Productivity",
         "capabilities": [
