@@ -17,9 +17,9 @@ Two facts shape every call:
 - **Posts and articles land as drafts.** You can make one; you can never approve, schedule or
   publish it, or make a reel's video. A person does that in the studio, at its `studioUrl`.
   Always hand that link back.
-- **Making content costs credits from the monthly quota.** One credit is one image: one per slide
-  of a post or scene of a reel, one per `generate_image` image. A reel's video costs more, later
-  (see "A reel" below). An article costs more (see below). A failed image is not charged.
+- **Making content costs credits from the monthly quota.** Each new image costs one credit,
+  including those drawn for slides and narrated scenes. Video costs depend on the length
+  and how the reel is made. Articles have their own prices below. A failed image is not charged.
   `get_usage` shows what is left; check it before a large batch. Reading costs nothing (see
   "Read what SmartGenius knows").
 
@@ -171,8 +171,19 @@ Send no `returnTo` or `requestId`; SmartGenius chooses the return screen.
    show each scene's `narration` too. If it `failed`, say so with `making.failure` and offer to
    try again. `cancelled` means a person stopped it in the studio: leave it.
 
-**A reel.** `create_post` with `format: reel` makes the scenes, their narration and the caption,
-the same reel the studio's create page makes. `seconds` is the video's limit: 30 (the default) or
+**A reel from a recording.** If the person has a video, do not call `create_post` or ask
+for the file in chat. Where uploads are available, they choose Reel and Upload my video in
+the studio, select 3 to 60 seconds and confirm the cost. The first finished video costs one
+credit per started 30 seconds of that selection, before shortening pauses. Changes within
+the same selection are included.
+
+For `video.recorded: true`, `get_post` returns the post caption and `slides: []`, not the
+original, transcript or voice settings. `video.seconds` is the selected duration until the
+first video is ready, then the finished duration. Check `making.status` and `video.standing`,
+follow `video.next` and send the person `studioUrl` to watch, edit or retry the video.
+
+**A narrated reel.** `create_post` with `format: reel` makes the scenes, narration and
+post caption. `seconds` is the video's limit: 30 (the default) or
 60. `slides` is the number of scenes; leave it out and you get 5 for 30 seconds or 10 for 60. The
 scenes cost what slides do. This call does not make the video, and no tool does: once the reel is
 `done`, tell the user to open the `studioUrl`, check each scene's narration and make the video
