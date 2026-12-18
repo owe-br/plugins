@@ -2,7 +2,7 @@
   "mcpServers": {
     "enarro": {
       "command": "bunx",
-      "args": ["enarro-mcp@0.3.27"]
+      "args": ["enarro-mcp@0.3.28"]
     }
   }
 }
