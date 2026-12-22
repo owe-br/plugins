@@ -12,13 +12,14 @@ When the user lets AI apps record without asking (on by default in Enarro), ordi
 
 ## The tools
 
-| Tool                                                                                                                           | Use it for                                                                                                                                                                |
-| ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `health`                                                                                                                       | First call, and after any connection error. Reports connection, port, extension ID/version, AI readiness and any fix needed.                                              |
-| `request_recording(goal, site?, instructions?, title?, steps?, setupSteps?, captions?, consequentialSteps?, sites?, capture?)` | Send one recording request. Always send `site` (the page to start on). Send `title` and `steps` when you know what the video shows: Enarro runs them instead of planning. |
-| `get_status(requestId, waitSeconds?)`                                                                                          | Follow your request: state, what happens next or what it waits for, and the step being recorded. Pass `waitSeconds: 30` (max 55) instead of tight polling.                |
-| `stop(requestId)`                                                                                                              | Ask Enarro to stop your own active request without deleting video. Never affects other recordings.                                                                        |
-| `save_recording(requestId)`                                                                                                    | Save your completed video to the local private recordings folder.                                                                                                         |
+| Tool                                                                                                                           | Use it for                                                                                                                                                                     |
+| ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `health`                                                                                                                       | First call, and after any connection error. Reports connection, port, extension ID/version, AI readiness and any fix needed.                                                   |
+| `video_template(id?)`                                                                                                          | Read the rules for a common kind of video before you plan it: `google-oauth`, `meta-app-review`, `tiktok-app-review`, `slack-marketplace`, `tour`, `how-to`, `release`, `bug`. |
+| `request_recording(goal, site?, instructions?, title?, steps?, setupSteps?, captions?, consequentialSteps?, sites?, capture?)` | Send one recording request. Always send `site` (the page to start on). Send `title` and `steps` when you know what the video shows: Enarro runs them instead of planning.      |
+| `get_status(requestId, waitSeconds?)`                                                                                          | Follow your request: state, what happens next or what it waits for, and the step being recorded. Pass `waitSeconds: 30` (max 55) instead of tight polling.                     |
+| `stop(requestId)`                                                                                                              | Ask Enarro to stop your own active request without deleting video. Never affects other recordings.                                                                             |
+| `save_recording(requestId)`                                                                                                    | Save your completed video to the local private recordings folder.                                                                                                              |
 
 ## The loop
 
@@ -39,6 +40,7 @@ if state is complete:
 ## Rules that matter
 
 - **Call `health` first.** If Enarro is not connected, relay the exact fix from `health` (turn on **Enable the bridge** in Enarro under **Settings -> MCP** and open the side panel once).
+- **Start from a template.** For a video a platform reviews (Google OAuth verification, Meta App Review, TikTok, Slack Marketplace), or a tour, how-to, release demo or bug report, call `video_template` first. Follow its `rules` in your steps and captions, send the `capture` it names, tell the user what to have ready (`haveReady`), and go through `checkAfter` with them once the video is saved.
 - **Send the site.** Without `site`, Enarro cannot record on its own and the request waits in the chat.
 - **Plan only the scenes the user asked for.** When you know the flow, write short steps in order, one action each ("Open Team", "Click Invite"). Add `sites` for every other site the video opens, such as a sign-in page.
 - For a message delivery demo, show the same existing message on both ends. If the user asks for a reply, plan one reply and show it arriving. Don't require an automatic reply, a specific author or an extra test message unless the user asks.
